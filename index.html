@@ -289,6 +289,165 @@
     width: 60%;
   }
 
+  /* ROTEIROS TAB HIGHLIGHT */
+  .roteiros-tab { border-color: var(--primary) !important; color: var(--primary) !important; }
+  .roteiros-tab.active { background: var(--primary) !important; color: white !important; }
+
+  /* ROTEIROS SECTION */
+  .rot-sub-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
+  .rot-sub-tab {
+    background: var(--surface2); border: 1px solid var(--border);
+    color: var(--text-light); font-family: 'Space Mono', monospace;
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 10px 16px; border-radius: 8px; cursor: pointer; transition: all 0.2s;
+    font-weight: 600;
+  }
+  .rot-sub-tab:hover { border-color: var(--primary); color: var(--primary); }
+  .rot-sub-tab.active { background: var(--primary); border-color: var(--primary); color: white; }
+  .rot-person { display: none; }
+  .rot-person.active { display: block; }
+  .rot-person-header {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 28px;
+    padding-bottom: 20px; border-bottom: 2px solid var(--border);
+  }
+  .rot-person-avatar {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(16,185,129,0.05));
+    border: 2px solid var(--primary); display: flex; align-items: center;
+    justify-content: center; font-size: 24px; flex-shrink: 0;
+  }
+  .rot-person-name { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--text); letter-spacing: -0.01em; }
+  .rot-person-role { font-size: 12px; color: var(--primary); font-family: 'Space Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; }
+  .rot-add-btn {
+    margin-left: auto; background: var(--primary); border: none; color: white;
+    font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 18px;
+    border-radius: 8px; cursor: pointer; transition: all 0.2s; flex-shrink: 0;
+  }
+  .rot-add-btn:hover { background: #059669; transform: translateY(-1px); }
+  .rot-card {
+    background: var(--surface); border: 2px solid var(--border);
+    border-radius: 12px; margin-bottom: 20px; overflow: hidden; transition: border-color 0.3s;
+  }
+  .rot-card:hover { border-color: var(--primary); }
+  .rot-card-header {
+    padding: 20px 24px; display: flex; align-items: center; gap: 14px;
+    cursor: pointer; user-select: none;
+  }
+  .rot-card-header:hover { background: rgba(16,185,129,0.03); }
+  .rot-card-num {
+    width: 32px; height: 32px; border-radius: 50%; background: rgba(16,185,129,0.1);
+    border: 1px solid rgba(16,185,129,0.3); display: flex; align-items: center;
+    justify-content: center; font-family: 'Space Mono', monospace; font-size: 11px;
+    font-weight: 700; color: var(--primary); flex-shrink: 0;
+  }
+  .rot-card-info { flex: 1; }
+  .rot-card-title { font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--text); letter-spacing: -0.01em; line-height: 1.2; }
+  .rot-card-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .rot-badge {
+    font-size: 10px; padding: 3px 10px; border-radius: 100px; font-weight: 600;
+    font-family: 'Space Mono', monospace; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .rot-badge.tipo { background: rgba(16,185,129,0.1); color: var(--primary); border: 1px solid rgba(16,185,129,0.25); }
+  .rot-badge.emocao { background: rgba(245,158,11,0.1); color: #B45309; border: 1px solid rgba(245,158,11,0.25); }
+  .rot-badge.objetivo { background: rgba(99,102,241,0.1); color: #4338CA; border: 1px solid rgba(99,102,241,0.2); }
+  .rot-toggle { font-size: 20px; color: var(--primary); transition: transform 0.3s; flex-shrink: 0; }
+  .rot-card.open .rot-toggle { transform: rotate(90deg); }
+  .rot-card-body { max-height: 0; overflow: hidden; transition: max-height 0.5s ease; }
+  .rot-card.open .rot-card-body { max-height: 8000px; }
+  .rot-card-inner { padding: 0 24px 24px; }
+  .rot-meta-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;
+    padding: 16px; background: var(--surface2); border-radius: 8px;
+  }
+  @media(max-width:600px) { .rot-meta-grid { grid-template-columns: 1fr; } }
+  .rot-meta-item label {
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--primary); font-family: 'Space Mono', monospace; font-weight: 700;
+    display: block; margin-bottom: 6px;
+  }
+  .rot-meta-item input, .rot-meta-item select {
+    width: 100%; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 8px 10px; font-size: 13px; color: var(--text);
+    font-family: 'Inter', sans-serif; outline: none; transition: border-color 0.2s;
+  }
+  .rot-meta-item input:focus, .rot-meta-item select:focus { border-color: var(--primary); }
+  .rot-script-label {
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--primary); font-family: 'Space Mono', monospace; font-weight: 700;
+    display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+  }
+  .rot-script-label span { font-size: 10px; color: var(--text-light); text-transform: none; letter-spacing: 0; font-family: 'Inter', sans-serif; font-weight: 400; }
+  .rot-textarea {
+    width: 100%; min-height: 320px; background: #1a1a1a; color: #e5e5e5;
+    border: 1px solid #333; border-radius: 8px; padding: 20px;
+    font-family: 'Space Mono', monospace; font-size: 12.5px; line-height: 1.9;
+    resize: vertical; outline: none; transition: border-color 0.2s;
+    tab-size: 2;
+  }
+  .rot-textarea:focus { border-color: var(--primary); }
+  .rot-cta-box {
+    margin-top: 16px; background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(16,185,129,0.04));
+    border-left: 3px solid var(--primary); border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+  }
+  .rot-cta-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--primary); font-family: 'Space Mono', monospace; font-weight: 700; margin-bottom: 8px; }
+  .rot-cta-input {
+    width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(16,185,129,0.3);
+    padding: 6px 0; font-size: 14px; color: var(--text); font-family: 'Inter', sans-serif;
+    outline: none; font-style: italic;
+  }
+  .rot-cta-input:focus { border-bottom-color: var(--primary); }
+  .rot-actions { display: flex; gap: 10px; margin-top: 16px; justify-content: flex-end; align-items: center; }
+  .rot-btn-save {
+    background: var(--primary); border: none; color: white; padding: 8px 20px;
+    border-radius: 6px; font-size: 12px; font-family: 'Space Mono', monospace;
+    font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: all 0.2s;
+  }
+  .rot-btn-save:hover { background: #059669; }
+  .rot-btn-del {
+    background: transparent; border: 1px solid #EF4444; color: #EF4444; padding: 8px 16px;
+    border-radius: 6px; font-size: 12px; font-family: 'Space Mono', monospace;
+    font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: all 0.2s;
+  }
+  .rot-btn-del:hover { background: rgba(239,68,68,0.08); }
+  .rot-btn-reset {
+    background: transparent; border: 1px solid var(--text-light); color: var(--text-light); padding: 8px 16px;
+    border-radius: 6px; font-size: 12px; font-family: 'Space Mono', monospace;
+    font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: all 0.2s;
+  }
+  .rot-btn-reset:hover { background: rgba(107, 114, 128, 0.1); border-color: var(--text); color: var(--text); }
+  .rot-btn-history {
+    background: transparent; border: 1px solid var(--primary); color: var(--primary); padding: 8px 16px;
+    border-radius: 6px; font-size: 12px; font-family: 'Space Mono', monospace;
+    font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: all 0.2s;
+  }
+  .rot-btn-history:hover { background: rgba(16, 185, 129, 0.1); }
+  .rot-saved-flash { color: var(--primary); font-size: 11px; font-family: 'Space Mono', monospace; opacity: 0; transition: opacity 0.3s; margin-right: auto; }
+
+  /* History Panel */
+  .history-panel {
+    margin-top: 15px; padding: 15px; background: var(--surface2); border-radius: 8px;
+    display: none; border: 1px solid var(--border);
+  }
+  .history-panel.active { display: block; }
+  .history-title {
+    font-size: 11px; font-family: 'Space Mono', monospace; font-weight: 700;
+    color: var(--primary); text-transform: uppercase; margin-bottom: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .history-list { list-style: none; max-height: 200px; overflow-y: auto; }
+  .history-item {
+    padding: 8px; border-bottom: 1px solid var(--border); font-size: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .history-item:last-child { border-bottom: none; }
+  .history-date { color: var(--text-light); font-family: 'Space Mono', monospace; font-size: 10px; }
+  .history-restore {
+    background: var(--primary); color: white; border: none; padding: 4px 8px;
+    border-radius: 4px; font-size: 10px; cursor: pointer;
+  }
+
   /* Accordion Style for Weekly Plan */
   .weekly-plan {
     cursor: pointer;
@@ -761,6 +920,7 @@
       <button class="nav-tab" onclick="showSection('liviane')">👩‍⚕️ Liviane</button>
       <button class="nav-tab" onclick="showSection('iverson')">🧑‍⚕️ Iverson</button>
       <button class="nav-tab" onclick="showSection('chayanne')">👧 Chayanne</button>
+      <button class="nav-tab roteiros-tab" onclick="showSection('roteiros')">🎬 Roteiros</button>
     </div>
   </header>
 
@@ -1709,6 +1869,613 @@
 
   </div>
 
+  <!-- ROTEIROS SECTION -->
+  <div class="section" id="roteiros">
+    <div style="padding: 40px 0 0;">
+
+      <div style="margin-bottom: 32px;">
+        <div class="brand-line" style="margin-bottom: 8px;">
+          <div class="brand-dot"></div>
+          <span class="brand-name">Banco de Roteiros</span>
+        </div>
+        <h2 style="font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--text);letter-spacing:-0.01em;margin-bottom:8px;">Roteiros de Vídeo</h2>
+        <p style="font-size:14px;color:var(--text-light);max-width:560px;line-height:1.7;">Todos os roteiros organizados por profissional. Clique em qualquer roteiro para abrir, editar e salvar diretamente aqui.</p>
+      </div>
+
+      <!-- SUB-ABAS POR PESSOA -->
+      <div class="rot-sub-tabs">
+        <button class="rot-sub-tab active" onclick="showPerson('rot-geral')">🎬 Vídeo Geral</button>
+        <button class="rot-sub-tab" onclick="showPerson('rot-iverson')">🧑‍⚕️ Iverson</button>
+        <button class="rot-sub-tab" onclick="showPerson('rot-liviane')">👩‍⚕️ Liviane</button>
+        <button class="rot-sub-tab" onclick="showPerson('rot-chayanne')">👧 Chayanne</button>
+      </div>
+
+      <!-- VÍDEO GERAL -->
+      <div class="rot-person active" id="rot-geral">
+        <div class="rot-person-header">
+          <div class="rot-person-avatar">🎬</div>
+          <div>
+            <div class="rot-person-name">Vídeo Institucional — Livart</div>
+            <div class="rot-person-role">Identidade de marca · Narrativa emocional · Vídeo geral</div>
+          </div>
+          <button class="rot-add-btn" onclick="addRoteiro('rot-geral')">+ Novo Roteiro</button>
+        </div>
+
+        <div id="cards-rot-geral">
+          <!-- ROTEIRO 1 -->
+          <div class="rot-card open" data-id="geral-1">
+            <div class="rot-card-header" onclick="toggleRotCard(this.parentElement)">
+              <div class="rot-card-num">01</div>
+              <div class="rot-card-info">
+                <div class="rot-card-title">Cuidar vai além do tratamento</div>
+                <div class="rot-card-badges">
+                  <span class="rot-badge tipo">Cinematográfico</span>
+                  <span class="rot-badge emocao">Acolhimento</span>
+                  <span class="rot-badge objetivo">Posicionamento</span>
+                </div>
+              </div>
+              <span class="rot-toggle">›</span>
+            </div>
+            <div class="rot-card-body">
+              <div class="rot-card-inner">
+                <div class="rot-meta-grid">
+                  <div class="rot-meta-item">
+                    <label>Tipo de Vídeo</label>
+                    <select>
+                      <option selected>Cinematográfico</option>
+                      <option>Talk Head</option>
+                      <option>Bastidores</option>
+                      <option>Institucional</option>
+                      <option>Educativo</option>
+                      <option>Reels</option>
+                    </select>
+                  </div>
+                  <div class="rot-meta-item">
+                    <label>Emoção Principal</label>
+                    <input type="text" value="Acolhimento · Confiança · Esperança">
+                  </div>
+                  <div class="rot-meta-item">
+                    <label>Objetivo do Vídeo</label>
+                    <input type="text" value="Posicionamento de marca — mostrar quem é a Livart">
+                  </div>
+                  <div class="rot-meta-item">
+                    <label>Plataforma / Formato</label>
+                    <input type="text" value="Feed + Stories · 60–90 segundos">
+                  </div>
+                </div>
+                <div class="rot-script-label">Roteiro Completo <span>— edite diretamente no campo abaixo</span></div>
+                <textarea class="rot-textarea">NARRAÇÃO — VÍDEO GERAL LIVART
+
+Tem gente que chega aqui buscando aliviar uma dor…
+
+Mas às vezes… o que ela realmente precisa…
+
+é voltar a se sentir bem consigo mesma.
+
+—
+
+A LIVART nasceu com um propósito simples:
+
+Cuidar das pessoas de forma completa.
+
+—
+
+Hoje, reunimos profissionais que acreditam que saúde vai muito além de tratar sintomas.
+
+Aqui, nós buscamos entender a origem da dor…
+
+não apenas onde ela aparece.
+
+—
+
+Porque algumas dores são físicas…
+
+outras… emocionais.
+
+—
+
+Dos pequenos atletas…
+
+aos adultos que carregam o peso da rotina…
+
+cada fase da vida merece atenção, equilíbrio e cuidado.
+
+—
+
+Porque cuidar vai além do tratamento.
+
+É fortalecer…
+
+Equilibrar…
+
+Acolher…
+
+E nutrir.
+
+—
+
+Aqui, cada atendimento carrega um propósito.
+
+Ajudar pessoas a viverem com mais movimento…
+
+Mais confiança…
+
+E mais qualidade de vida.</textarea>
+                <div class="rot-cta-box">
+                  <div class="rot-cta-label">CTA — Chamada Final</div>
+                  <input class="rot-cta-input" type="text" value="Direcionamento para o perfil da clínica · Link na bio · Agendar consulta">
+                </div>
+                <div class="rot-meta-grid" style="margin-top:16px;margin-bottom:0;">
+                  <div class="rot-meta-item">
+                    <label>Pessoas necessárias</label>
+                    <input type="text" value="1 criança · 1 idoso · 2–3 adultos jovens (H e M)">
+                  </div>
+                  <div class="rot-meta-item">
+                    <label>Status</label>
+                    <select>
+                      <option>Rascunho</option>
+                      <option selected>Pronto para gravar</option>
+                      <option>Gravado</option>
+                      <option>Editado</option>
+                      <option>Publicado</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="rot-actions">
+                  <span class="rot-saved-flash" id="flash-geral-1">✓ Salvo</span>
+                  <button class="rot-btn-del" onclick="deleteRoteiro(this)">Excluir</button>
+                  <button class="rot-btn-save" onclick="saveRoteiro(this, 'geral-1')">Salvar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IVERSON -->
+      <div class="rot-person" id="rot-iverson">
+        <div class="rot-person-header">
+          <div class="rot-person-avatar">🧑‍⚕️</div>
+          <div>
+            <div class="rot-person-name">Iverson</div>
+            <div class="rot-person-role">Osteopatia · Raciocínio clínico · Autoridade</div>
+          </div>
+          <button class="rot-add-btn" onclick="addRoteiro('rot-iverson')">+ Novo Roteiro</button>
+        </div>
+        <div id="cards-rot-iverson">
+          <div class="rot-card open" data-id="iverson-1">
+            <div class="rot-card-header" onclick="toggleRotCard(this.parentElement)">
+              <div class="rot-card-num">01</div>
+              <div class="rot-card-info">
+                <div class="rot-card-title">Dor no joelho? O exercício pode estar piorando</div>
+                <div class="rot-card-badges">
+                  <span class="rot-badge tipo">Talk Head</span>
+                  <span class="rot-badge emocao">Surpresa · Autoridade</span>
+                  <span class="rot-badge objetivo">Educação · Quebra de crença</span>
+                </div>
+              </div>
+              <span class="rot-toggle">›</span>
+            </div>
+            <div class="rot-card-body">
+              <div class="rot-card-inner">
+                <div class="rot-meta-grid">
+                  <div class="rot-meta-item">
+                    <label>Tipo de Vídeo</label>
+                    <select>
+                      <option>Cinematográfico</option>
+                      <option selected>Talk Head</option>
+                      <option>Bastidores</option>
+                      <option>Institucional</option>
+                      <option>Educativo</option>
+                      <option>Reels</option>
+                    </select>
+                  </div>
+                  <div class="rot-meta-item">
+                    <label>Emoção Principal</label>
+                    <input type="text" value="Surpresa · Identificação · Confiança">
+                  </div>
+                  <div class="rot-meta-item">
+                    <label>Objetivo do Vídeo</label>
+                    <input type="text" value="Quebrar crença sobre tratamento de dor no joelho">
+                  </div>
+                  <div class="rot-meta-item">
+                    <label>Objetivo do CTA</label>
+                    <input type="text" value="Gerar mensagem no direct para consulta">
+                  </div>
+                </div>
+                <div class="rot-script-label">Roteiro Completo <span>— edite diretamente no campo abaixo</span></div>
+                <textarea class="rot-textarea">GANCHO:
+"Dor no joelho?"
+
+[PAUSA]
+
+"O exercício que você faz pra melhorar… pode ser exatamente o que está mantendo a sua dor."
+
+[PAUSA]
+
+"Ou até piorando ela."
+
+[PAUSA]
+
+——————————————————
+
+CONTEXTO — Por que funciona assim:
+"A maioria das pessoas que têm dor no joelho… faz exercício pro joelho."
+
+"Parece lógico, certo?"
+
+"Mas aqui está o problema: porque às vezes a dor que você sente no joelho… não é por causa do joelho."
+
+[PAUSA]
+
+"Quando você tem dor no joelho… geralmente o culpado está em outro lugar."
+
+"Pode ser o quadril com pouca mobilidade."
+"Pode ser a coluna desalinhada."
+"Pode ser o tornozelo travado."
+
+"Ou seja... tudo isso pode acabar sobrecarregando o joelho."
+
+——————————————————
+
+EXPLICAÇÃO — A verdade por trás:
+"Seu corpo é um sistema integrado."
+
+"Quando uma parte falha… a outra compensa."
+
+"E aí aquela parte que compensa… começa a doer."
+
+[PAUSA]
+
+"Você trata o joelho por meses. Faz exercício. Toma remédio."
+
+"Mas a dor continua."
+
+"Porque você está tratando o sintoma… não a causa."
+
+"É como apagar um incêndio enquanto a casa queima."
+
+——————————————————
+
+FINALIZAÇÃO — A solução:
+"O que você precisa fazer é identificar aonde está o real problema."
+
+"Diagnosticar certo."
+
+"E aí sim… tratar de verdade."
+
+"Quando você trata a causa… a dor some."
+
+"E não volta mais."
+
+[PAUSA]</textarea>
+                <div class="rot-cta-box">
+                  <div class="rot-cta-label">CTA — Chamada Final</div>
+                  <input class="rot-cta-input" type="text" value="Se sua dor no joelho não passa… pode ser hora de parar de treinar o joelho. Me chama no direct que eu posso ajudar você com isso.">
+                </div>
+                <div class="rot-meta-grid" style="margin-top:16px;margin-bottom:0;">
+                  <div class="rot-meta-item">
+                    <label>Plataforma / Formato</label>
+                    <input type="text" value="Reels · 60–90 segundos · Vertical">
+                  </div>
+                  <div class="rot-meta-item">
+                    <label>Status</label>
+                    <select>
+                      <option>Rascunho</option>
+                      <option selected>Pronto para gravar</option>
+                      <option>Gravado</option>
+                      <option>Editado</option>
+                      <option>Publicado</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="rot-actions">
+                  <span class="rot-saved-flash" id="flash-iverson-1">✓ Salvo</span>
+                  <button class="rot-btn-history" onclick="toggleHistory(this, 'iverson-1')">Histórico</button>
+                  <button class="rot-btn-reset" onclick="resetRoteiro(this, 'iverson-1')">Resetar</button>
+                  <button class="rot-btn-del" onclick="deleteRoteiro(this)">Excluir</button>
+                  <button class="rot-btn-save" onclick="saveRoteiro(this, 'iverson-1')">Salvar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVIANE -->
+      <div class="rot-person" id="rot-liviane">
+        <div class="rot-person-header">
+          <div class="rot-person-avatar">👩‍⚕️</div>
+          <div>
+            <div class="rot-person-name">Liviane</div>
+            <div class="rot-person-role">Pilates · Bem-estar · Conexão humana</div>
+          </div>
+          <button class="rot-add-btn" onclick="addRoteiro('rot-liviane')">+ Novo Roteiro</button>
+        </div>
+        <div id="cards-rot-liviane">
+          <div class="rot-card open" data-id="liviane-1">
+            <div class="rot-card-header" onclick="toggleRotCard(this.parentElement)">
+              <div class="rot-card-num">01</div>
+              <div class="rot-card-info">
+                <div class="rot-card-title">Você se acostumou a viver mal</div>
+                <div class="rot-card-badges">
+                  <span class="rot-badge tipo">Talk Head</span>
+                  <span class="rot-badge emocao">Identificação · Leveza</span>
+                  <span class="rot-badge objetivo">Pilates · Mudança de hábito</span>
+                </div>
+              </div>
+              <span class="rot-toggle">›</span>
+            </div>
+            <div class="rot-card-body">
+              <div class="rot-card-inner">
+                <div class="rot-meta-grid">
+                  <div class="rot-meta-item">
+                    <label>Tipo de Vídeo</label>
+                    <select>
+                      <option>Cinematográfico</option>
+                      <option selected>Talk Head</option>
+                      <option>Bastidores</option>
+                      <option>Institucional</option>
+                      <option>Educativo</option>
+                      <option>Reels</option>
+                    </select>
+                  </div>
+                  <div class="rot-meta-item">
+                    <label>Emoção Principal</label>
+                    <input type="text" value="Identificação · Esperança · Leveza">
+                  </div>
+                  <div class="rot-meta-item">
+                    <label>Objetivo do Vídeo</label>
+                    <input type="text" value="Mostrar que pilates resolve cansaço e travamento corporal">
+                  </div>
+                  <div class="rot-meta-item">
+                    <label>Objetivo do CTA</label>
+                    <input type="text" value="Levar para aula experimental / agendamento">
+                  </div>
+                </div>
+                <div class="rot-script-label">Roteiro Completo <span>— edite diretamente no campo abaixo</span></div>
+                <textarea class="rot-textarea">GANCHO:
+"Você acordou hoje cansado."
+
+[PAUSA]
+
+"Ontem também. E amanhã vai acordar assim de novo."
+
+[PAUSA]
+
+"O problema é que você se acostumou a viver mal."
+
+——————————————————
+
+CONTEXTO:
+"Muita gente aprende a conviver com o corpo pesado, com a dor nas costas e com aquela sensação de estar sempre travado."
+
+"E aos poucos... você começa a achar que isso é 'da idade'."
+
+[PAUSA]
+
+"Mas seu corpo não foi feito só pra aguentar o dia."
+
+"Ele foi feito pra viver bem."
+
+——————————————————
+
+EXPLICAÇÃO — O toque do Pilates:
+"Às vezes, o cansaço não é excesso de trabalho."
+
+"É falta de mobilidade."
+
+"É aqui que o Pilates entra."
+
+[PAUSA]
+
+"Um corpo travado gasta o dobro de energia pra fazer as mesmas tarefas."
+
+"No Pilates, a gente não só fortalece; a gente ensina seu corpo a respirar e a se movimentar com eficiência."
+
+"Quando você destrava suas articulações, você para de desperdiçar energia."
+
+——————————————————
+
+FINALIZAÇÃO:
+"Cuidar de você não é esperar a dor aparecer."
+
+"É devolver a liberdade pro seu movimento."
+
+"Quando você começa a praticar, sua disposição muda e até sua mente descansa."
+
+[PAUSA]
+
+"Você não precisa apenas suportar a sua rotina."
+
+"Você merece viver ela com leveza."</textarea>
+                <div class="rot-cta-box">
+                  <div class="rot-cta-label">CTA — Chamada Final</div>
+                  <input class="rot-cta-input" type="text" value="Se você quer parar de acordar cansado… vem conhecer como o Pilates funcional pode mudar seu corpo. (aula experimental)">
+                </div>
+                <div class="rot-meta-grid" style="margin-top:16px;margin-bottom:0;">
+                  <div class="rot-meta-item">
+                    <label>Plataforma / Formato</label>
+                    <input type="text" value="Reels · 60–90 segundos · Vertical">
+                  </div>
+                  <div class="rot-meta-item">
+                    <label>Status</label>
+                    <select>
+                      <option>Rascunho</option>
+                      <option selected>Pronto para gravar</option>
+                      <option>Gravado</option>
+                      <option>Editado</option>
+                      <option>Publicado</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="rot-actions">
+                  <span class="rot-saved-flash" id="flash-liviane-1">✓ Salvo</span>
+                  <button class="rot-btn-history" onclick="toggleHistory(this, 'liviane-1')">Histórico</button>
+                  <button class="rot-btn-reset" onclick="resetRoteiro(this, 'liviane-1')">Resetar</button>
+                  <button class="rot-btn-del" onclick="deleteRoteiro(this)">Excluir</button>
+                  <button class="rot-btn-save" onclick="saveRoteiro(this, 'liviane-1')">Salvar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHAYANNE -->
+      <div class="rot-person" id="rot-chayanne">
+        <div class="rot-person-header">
+          <div class="rot-person-avatar">👧</div>
+          <div>
+            <div class="rot-person-name">Chayanne</div>
+            <div class="rot-person-role">Psicologia infantil · Segurança emocional · Família</div>
+          </div>
+          <button class="rot-add-btn" onclick="addRoteiro('rot-chayanne')">+ Novo Roteiro</button>
+        </div>
+        <div id="cards-rot-chayanne">
+          <div class="rot-card open" data-id="chayanne-1">
+            <div class="rot-card-header" onclick="toggleRotCard(this.parentElement)">
+              <div class="rot-card-num">01</div>
+              <div class="rot-card-info">
+                <div class="rot-card-title">Seu filho pode estar ansioso sem você perceber</div>
+                <div class="rot-card-badges">
+                  <span class="rot-badge tipo">Talk Head</span>
+                  <span class="rot-badge emocao">Empatia · Urgência Suave</span>
+                  <span class="rot-badge objetivo">Educar pais · Quebrar tabu</span>
+                </div>
+              </div>
+              <span class="rot-toggle">›</span>
+            </div>
+            <div class="rot-card-body">
+              <div class="rot-card-inner">
+                <div class="rot-meta-grid">
+                  <div class="rot-meta-item">
+                    <label>Tipo de Vídeo</label>
+                    <select>
+                      <option>Cinematográfico</option>
+                      <option selected>Talk Head</option>
+                      <option>Bastidores</option>
+                      <option>Institucional</option>
+                      <option>Educativo</option>
+                      <option>Reels</option>
+                    </select>
+                  </div>
+                  <div class="rot-meta-item">
+                    <label>Emoção Principal</label>
+                    <input type="text" value="Empatia · Alívio · Segurança">
+                  </div>
+                  <div class="rot-meta-item">
+                    <label>Objetivo do Vídeo</label>
+                    <input type="text" value="Educar pais sobre ansiedade infantil e quebrar tabu">
+                  </div>
+                  <div class="rot-meta-item">
+                    <label>Objetivo do CTA</label>
+                    <input type="text" value="Gerar mensagem de pais pedindo orientação / consulta">
+                  </div>
+                </div>
+                <div class="rot-script-label">Roteiro Completo <span>— edite diretamente no campo abaixo</span></div>
+                <textarea class="rot-textarea">GANCHO:
+"Seu filho pode estar ansioso."
+
+[PAUSA]
+
+"E você talvez não esteja percebendo porque ansiedade infantil é diferente da ansiedade de um adulto."
+
+——————————————————
+
+CONTEXTO / EDUCAÇÃO — Como reconhecer:
+"Quando um adulto tem ansiedade, ele fala: 'Estou ansioso. Estou preocupado.'"
+
+"Mas uma criança não consegue fazer isso."
+
+[PAUSA]
+
+"A ansiedade dela aparece de outras formas."
+
+"No comportamento."
+"No sono ruim."
+"Na irritação sem motivo aparente."
+"Na dificuldade de se concentrar na escola."
+"Ou até em comportamentos repetitivos que você acha 'estranho'."
+
+——————————————————
+
+EXPLICAÇÃO — Por que é diferente:
+"O cérebro infantil ainda está em desenvolvimento."
+
+"Ela sente a emoção… mas não tem as palavras pra dizer."
+
+[PAUSA]
+
+"Então o corpo fala por ela."
+
+"E muitos pais acham que é falta de educação, preguiça ou 'só uma fase'."
+
+"Mas na verdade… é seu filho pedindo ajuda de outras formas."
+
+——————————————————
+
+AUTORIDADE — Por que precisa de psicólogo:
+"Aqui é importante: identificar é o primeiro passo."
+
+"Mas entender o que está por trás daquele comportamento… é outra história."
+
+[PAUSA]
+
+"O acompanhamento psicológico ajuda a entender o que está acontecendo."
+
+"E principalmente: como ajudar a criança a lidar com aquilo da forma certa."
+
+"Porque uma criança ansiosa que aprende a se regular… vira um adolescente e um adulto muito mais seguro."
+
+——————————————————
+
+FINALIZAÇÃO — Transformação:
+"Quando você começa a entender a ansiedade do seu filho…"
+
+"Tudo muda."
+
+"Ele se sente seguro porque você finalmente entende."
+
+"E você respira porque sabe como ajudar."
+
+"Isso é uma infância mais leve. Pra ele e pra você."</textarea>
+                <div class="rot-cta-box">
+                  <div class="rot-cta-label">CTA — Chamada Final</div>
+                  <input class="rot-cta-input" type="text" value="É só me mandar uma mensagem… que eu posso orientar você sobre como ajudar seu filho nesse processo.">
+                </div>
+                <div class="rot-meta-grid" style="margin-top:16px;margin-bottom:0;">
+                  <div class="rot-meta-item">
+                    <label>Plataforma / Formato</label>
+                    <input type="text" value="Reels · 60–90 segundos · Vertical">
+                  </div>
+                  <div class="rot-meta-item">
+                    <label>Status</label>
+                    <select>
+                      <option>Rascunho</option>
+                      <option selected>Pronto para gravar</option>
+                      <option>Gravado</option>
+                      <option>Editado</option>
+                      <option>Publicado</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="rot-actions">
+                  <span class="rot-saved-flash" id="flash-chayanne-1">✓ Salvo</span>
+                  <button class="rot-btn-history" onclick="toggleHistory(this, 'chayanne-1')">Histórico</button>
+                  <button class="rot-btn-reset" onclick="resetRoteiro(this, 'chayanne-1')">Resetar</button>
+                  <button class="rot-btn-del" onclick="deleteRoteiro(this)">Excluir</button>
+                  <button class="rot-btn-save" onclick="saveRoteiro(this, 'chayanne-1')">Salvar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
   <footer>
     <span class="footer-brand">LIVART</span>
     <span class="footer-note">Direcionamento Estratégico — Fase 01</span>
@@ -1733,9 +2500,193 @@
     }
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    
-    // Re-trigger reveal animations for the new section
     setTimeout(handleReveal, 100);
+  }
+
+  function showPerson(personId) {
+    document.querySelectorAll('.rot-person').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.rot-sub-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(personId).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function toggleRotCard(card) {
+    card.classList.toggle('open');
+  }
+
+  // Armazenamento local para histórico e dados iniciais
+  const initialData = {};
+  const historyData = {};
+
+  function saveRoteiro(btn, id) {
+    const card = btn.closest('.rot-card');
+    const textarea = card.querySelector('.rot-textarea');
+    const content = textarea.value;
+    
+    // Salvar no histórico
+    if (!historyData[id]) historyData[id] = [];
+    historyData[id].unshift({
+      date: new Date().toLocaleString('pt-BR'),
+      content: content
+    });
+    
+    // Limitar histórico a 10 versões
+    if (historyData[id].length > 10) historyData[id].pop();
+    
+    updateHistoryUI(id);
+
+    const flash = document.getElementById('flash-' + id);
+    if (flash) {
+      flash.style.opacity = '1';
+      setTimeout(() => { flash.style.opacity = '0'; }, 2000);
+    }
+  }
+
+  function resetRoteiro(btn, id) {
+    if (confirm('Deseja resetar para a versão inicial? Todas as alterações não salvas serão perdidas.')) {
+      const card = btn.closest('.rot-card');
+      const textarea = card.querySelector('.rot-textarea');
+      if (initialData[id]) {
+        textarea.value = initialData[id];
+      }
+    }
+  }
+
+  function toggleHistory(btn, id) {
+    const card = btn.closest('.rot-card');
+    let panel = card.querySelector('.history-panel');
+    
+    if (!panel) {
+      panel = document.createElement('div');
+      panel.className = 'history-panel';
+      panel.id = 'history-panel-' + id;
+      panel.innerHTML = `
+        <div class="history-title">Histórico de Versões <span>(Últimas 10)</span></div>
+        <ul class="history-list" id="history-list-${id}">
+          <li class="history-item"><span class="history-date">Nenhuma versão salva ainda.</span></li>
+        </ul>
+      `;
+      card.querySelector('.rot-card-inner').appendChild(panel);
+    }
+    
+    panel.classList.toggle('active');
+    updateHistoryUI(id);
+  }
+
+  function updateHistoryUI(id) {
+    const list = document.getElementById('history-list-' + id);
+    if (!list || !historyData[id]) return;
+    
+    if (historyData[id].length === 0) {
+      list.innerHTML = '<li class="history-item"><span class="history-date">Nenhuma versão salva ainda.</span></li>';
+      return;
+    }
+    
+    list.innerHTML = historyData[id].map((v, index) => `
+      <li class="history-item">
+        <span class="history-date">${v.date}</span>
+        <button class="history-restore" onclick="restoreVersion('${id}', ${index})">Restaurar</button>
+      </li>
+    `).join('');
+  }
+
+  function restoreVersion(id, index) {
+    if (confirm('Deseja restaurar esta versão?')) {
+      const card = document.querySelector(`[data-id="${id}"]`);
+      const textarea = card.querySelector('.rot-textarea');
+      textarea.value = historyData[id][index].content;
+    }
+  }
+
+  // Inicializar dados iniciais para reset
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.rot-card').forEach(card => {
+      const id = card.dataset.id;
+      const textarea = card.querySelector('.rot-textarea');
+      if (id && textarea) {
+        initialData[id] = textarea.value;
+      }
+    });
+  });
+
+  function deleteRoteiro(btn) {
+    if (confirm('Excluir este roteiro?')) {
+      btn.closest('.rot-card').remove();
+    }
+  }
+
+  let rotCounters = { 'rot-geral': 1, 'rot-iverson': 1, 'rot-liviane': 1, 'rot-chayanne': 1 };
+
+  function addRoteiro(personId) {
+    rotCounters[personId]++;
+    const num = rotCounters[personId];
+    const container = document.getElementById('cards-' + personId);
+    const uid = personId.replace('rot-','') + '-' + num;
+    const card = document.createElement('div');
+    card.className = 'rot-card open';
+    card.dataset.id = uid;
+    card.innerHTML = `
+      <div class="rot-card-header" onclick="toggleRotCard(this.parentElement)">
+        <div class="rot-card-num">${String(num).padStart(2,'0')}</div>
+        <div class="rot-card-info">
+          <div class="rot-card-title">Novo Roteiro</div>
+          <div class="rot-card-badges">
+            <span class="rot-badge tipo">Talk Head</span>
+            <span class="rot-badge emocao">Definir</span>
+            <span class="rot-badge objetivo">Definir</span>
+          </div>
+        </div>
+        <span class="rot-toggle">›</span>
+      </div>
+      <div class="rot-card-body">
+        <div class="rot-card-inner">
+          <div class="rot-meta-grid">
+            <div class="rot-meta-item">
+              <label>Tipo de Vídeo</label>
+              <select><option>Cinematográfico</option><option selected>Talk Head</option><option>Bastidores</option><option>Institucional</option><option>Educativo</option><option>Reels</option></select>
+            </div>
+            <div class="rot-meta-item">
+              <label>Emoção Principal</label>
+              <input type="text" placeholder="Ex: Identificação · Surpresa">
+            </div>
+            <div class="rot-meta-item">
+              <label>Objetivo do Vídeo</label>
+              <input type="text" placeholder="O que esse vídeo deve causar?">
+            </div>
+            <div class="rot-meta-item">
+              <label>Objetivo do CTA</label>
+              <input type="text" placeholder="Qual ação o público deve tomar?">
+            </div>
+          </div>
+          <div class="rot-script-label">Roteiro Completo <span>— escreva o roteiro aqui</span></div>
+          <textarea class="rot-textarea" placeholder="GANCHO:&#10;[Escreva aqui a primeira frase de impacto]&#10;&#10;[PAUSA]&#10;&#10;CONTEXTO:&#10;[Desenvolvimento do raciocínio]&#10;&#10;FINALIZAÇÃO:&#10;[Conclusão emocional]"></textarea>
+          <div class="rot-cta-box">
+            <div class="rot-cta-label">CTA — Chamada Final</div>
+            <input class="rot-cta-input" type="text" placeholder="Escreva o CTA aqui...">
+          </div>
+          <div class="rot-meta-grid" style="margin-top:16px;margin-bottom:0;">
+            <div class="rot-meta-item">
+              <label>Plataforma / Formato</label>
+              <input type="text" placeholder="Ex: Reels · 60 seg · Vertical">
+            </div>
+            <div class="rot-meta-item">
+              <label>Status</label>
+              <select><option selected>Rascunho</option><option>Pronto para gravar</option><option>Gravado</option><option>Editado</option><option>Publicado</option></select>
+            </div>
+          </div>
+          <div class="rot-actions">
+            <span class="rot-saved-flash" id="flash-${uid}">✓ Salvo</span>
+            <button class="rot-btn-history" onclick="toggleHistory(this, '${uid}')">Histórico</button>
+            <button class="rot-btn-reset" onclick="resetRoteiro(this, '${uid}')">Resetar</button>
+            <button class="rot-btn-del" onclick="deleteRoteiro(this)">Excluir</button>
+            <button class="rot-btn-save" onclick="saveRoteiro(this, '${uid}')">Salvar</button>
+          </div>
+        </div>
+      </div>`;
+    container.appendChild(card);
+    // Registrar dados iniciais para o novo roteiro
+    initialData[uid] = card.querySelector('.rot-textarea').value;
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   // Scroll Reveal Logic
@@ -1744,15 +2695,12 @@
     reveals.forEach(reveal => {
       const windowHeight = window.innerHeight;
       const revealTop = reveal.getBoundingClientRect().top;
-      const revealPoint = 150;
-
-      if (revealTop < windowHeight - revealPoint) {
+      if (revealTop < windowHeight - 150) {
         reveal.classList.add('active');
       }
     });
   }
 
-  // Accordion Logic
   document.addEventListener('click', function(e) {
     const weeklyPlan = e.target.closest('.weekly-plan');
     if (weeklyPlan) {
@@ -1763,7 +2711,6 @@
   window.addEventListener('scroll', handleReveal);
   window.addEventListener('load', () => {
     handleReveal();
-    // Initial state for accordions - first one open
     const firstPlan = document.querySelector('.weekly-plan');
     if (firstPlan) firstPlan.classList.add('open');
   });
